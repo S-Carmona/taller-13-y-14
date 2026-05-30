@@ -1,0 +1,37 @@
+interface Dibujable {
+    void dibujar();
+}
+
+// Clase que rompe las reglas por falta de implementación
+/* class Circulo implements Dibujable {
+    // 1. ERROR DE COMPILACIÓN: Circulo no es abstracta y no proporciona 
+    // la implementación del método abstracto dibujar() heredado de Dibujable.
+}
+*/
+
+
+// Clase abstracta de muestra
+abstract class Vehiculo {
+    // 2. Intento de definir métodos predeterminados en una clase abstracta
+    // En las clases abstractas de Java NO existe la palabra clave 'default' para métodos.
+    // Los métodos concretos simplemente se escriben sin modificador especial o usando 'public/protected'.
+    
+    /* public default void arrancar() { // <- ERROR DE COMPILACIÓN: 'default' solo está permitido en interfaces.
+        System.out.println("El vehículo arranca.");
+    }
+    */
+    
+    // Forma correcta en una clase abstracta (sin usar default):
+    public void arrancar() {
+        System.out.println("El vehículo arranca de manera concreta.");
+    }
+}
+
+// Clase de prueba requerida
+public class MainErroresEstructuras {
+    public static void main(String[] args) {
+        System.out.println("Análisis Técnico de Errores - Ejercicio 3:");
+        System.out.println("1. Una clase concreta que implementa una interfaz debe definir todos sus métodos abstractos, de lo contrario no compila.");
+        System.out.println("2. La palabra clave 'default' es exclusiva de las interfaces (desde Java 8) para dar comportamiento opcional; usarla en una clase abstracta provoca un fallo sintáctico.");
+    }
+}
