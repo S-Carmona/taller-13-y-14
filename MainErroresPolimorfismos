@@ -1,0 +1,34 @@
+class VehiculoBase {
+    public void arrancar() {
+        System.out.println("El vehículo está arrancando.");
+    }
+}
+
+class AutoDeportivo extends VehiculoBase {
+    // Método exclusivo de la clase hija
+    public void activarTurbo() {
+        System.out.println("¡Turbo activado!");
+    }
+
+    // 2. Sobrescribir sin modificar realmente el comportamiento (MALA PRÁCTICA)
+    // No aporta especialización, solo duplica el llamado consumiendo recursos de forma innecesaria.
+    @Override
+    public void arrancar() {
+        super.arrancar(); 
+    }
+}
+
+// Clase de prueba requerida
+public class MainErroresPolimorfismo {
+    public static void main(String[] args) {
+        // 1. Intento de invocar un método exclusivo de una clase derivada usando una referencia base (INCORRECTO)
+        VehiculoBase miAuto = new AutoDeportivo();
+        
+        // miAuto.activarTurbo(); 
+        // <- ERROR DE COMPILACIÓN: El compilador busca el método en VehiculoBase y no existe allí.
+
+        System.out.println("Análisis Técnico de Errores - Ejercicio 3:");
+        System.out.println("1. Una referencia de la clase base no puede ver métodos exclusivos de la clase hija; genera un fallo de compilación.");
+        System.out.println("2. Sobrescribir un método solo para llamar a 'super.metodo()' sin agregar lógica nueva es una mala práctica de diseño.");
+    }
+}
